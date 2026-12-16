@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地址組件實作示範</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>地址組件實作示範（S06）</h1>
+    <nav class="page-nav" aria-label="頁面切換">
+      <button type="button" id="tab-forms" class="nav-btn active">雙表單示範</button>
+      <button type="button" id="tab-about" class="nav-btn">應用內分頁（測試不重複請求）</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 頁面 1：雙表單示範 -->
+    <section id="view-forms" class="view-section">
+      <div class="status-bar">
+        <span>資料狀態：<strong id="global-status">idle</strong></span>
+        <span>版本：<strong id="global-version">-</strong></span>
+        <span>API 請求次數：<strong id="request-count">0</strong></span>
+      </div>
+
+      <div class="forms-grid">
+        <!-- 表單 A -->
+        <article class="card" id="card-form-a">
+          <div class="card-header">
+            <h2>表單 A（通訊地址）</h2>
+            <div class="card-actions">
+              <button type="button" id="btn-reset-a" class="btn-secondary">重設</button>
+              <button type="button" id="btn-toggle-disabled-a" class="btn-secondary">切換停用</button>
+              <button type="button" id="btn-toggle-readonly-a" class="btn-secondary">切換唯讀</button>
+            </div>
+          </div>
+          <div id="picker-a"></div>
+          <div class="debug-panel">
+            <p>目前回傳值：<code id="output-a">{"zipCode":"","city":"","district":""}</code></p>
+            <p>change 事件次數：<strong id="change-count-a">0</strong></p>
+          </div>
+        </article>
+
+        <!-- 表單 B -->
+        <article class="card" id="card-form-b">
+          <div class="card-header">
+            <h2>表單 B（戶籍地址）</h2>
+            <div class="card-actions">
+              <button type="button" id="btn-reset-b" class="btn-secondary">重設</button>
+            </div>
+          </div>
+          <div id="picker-b"></div>
+          <div class="debug-panel">
+            <p>目前回傳值：<code id="output-b">{"zipCode":"","city":"","district":""}</code></p>
+            <p>change 事件次數：<strong id="change-count-b">0</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 頁面 2：應用內分頁（驗證切換頁面不重發 API） -->
+    <section id="view-about" class="view-section hidden">
+      <article class="card">
+        <h2>應用內分頁</h2>
+        <p>此分頁用於驗證規格第 7 節：同一網頁應用內切換頁面時沿用已載入的 <code>records</code> 與 <code>loadState</code>，不會新增 <code>GET /api/address-data</code> 請求。</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/address-picker.js"></script>
+</body>
+</html>
